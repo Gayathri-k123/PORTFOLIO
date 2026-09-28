@@ -1,55 +1,135 @@
 import React from "react";
+
 import turfImg from "../assets/turf.jpg";
 import diseaseImg from "../assets/disease.jpg";
+import visualAttentionImg from "../assets/visual.jpg";
 
 const projects = [
   {
-    name: "Turf Booking System Web Application",
+    name: "Real-Time Visual Attention & Engagement Analysis",
     description:
-      "A web-based turf booking platform developed using Python, HTML and CSS.",
-    github: "https://github.com/Gayathri-k123/TURF-BOOKING-PROJECT",
-    image: turfImg,
+      "A real-time computer vision and machine learning system that analyzes visual attention and engagement through webcam input.",
+    technologies: [
+      "Python",
+      "Flask",
+      "MediaPipe",
+      "Scikit-learn",
+      "Random Forest",
+    ],
+    github: "https://github.com/Gayathri-k123/Visual-attention",
+    image: visualAttentionImg,
   },
+
   {
-    name: "Disease Prediction and Medicine Recommendation",
+    name: "HealthMate AI",
     description:
-      "A Flutter-based mobile application that predicts diseases and recommends medicines.",
-    github: "https://github.com/Gayathri-k123/Disease-Prediction-Medicine-Recommendation",
+      "A Flutter-based healthcare application that uses machine learning to provide disease prediction and medicine-related guidance.",
+    technologies: [
+      "Flutter",
+      "Python",
+      "Machine Learning",
+      "Random Forest",
+    ],
+    github:
+      "https://github.com/Gayathri-k123/HEALTH-MATE",
     image: diseaseImg,
+  },
+
+  {
+    name: "Turf Booking System",
+    description:
+      "A web application that allows users to manage and book sports turf facilities through an online platform.",
+    technologies: ["Python", "Django", "SQLite", "HTML", "CSS"],
+    github:
+      "https://github.com/Gayathri-k123/TURF-BOOKING-PROJECT",
+    image: turfImg,
   },
 ];
 
 const Projects = () => {
   return (
-    <section className="py-16 px-4 bg-white text-gray-800" id="projects">
-      <h2 className="text-3xl font-bold text-center mb-8">Projects</h2>
+    <section
+      className="py-20 px-4 bg-gray-50 text-gray-800"
+      id="projects"
+    >
+      <div className="max-w-6xl mx-auto">
 
-      <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-        {projects.map((project, index) => (
-          <div
-            key={index}
-            className="p-6 border rounded shadow hover:shadow-lg transition bg-gray-50"
-          >
-            <img
-              src={project.image}
-              alt={project.name}
-              className="w-full h-52 object-cover rounded mb-4 shadow-md"
-            />
+        {/* Section heading */}
+        <div className="text-center mb-12">
+          <p className="text-blue-600 font-semibold mb-2">
+            MY WORK
+          </p>
 
-            <h3 className="text-xl font-bold mb-2">{project.name}</h3>
-            <p className="mb-4">{project.description}</p>
+          <h2 className="text-4xl font-bold text-gray-900">
+            Featured Projects
+          </h2>
 
-            {/* GitHub link */}
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-600 font-semibold hover:underline"
+          <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
+            A selection of projects where I applied Python, machine learning,
+            computer vision, and web development to build practical applications.
+          </p>
+        </div>
+
+        {/* Project cards */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          {projects.map((project, index) => (
+            <div
+              key={index}
+              className="bg-white rounded-xl overflow-hidden border border-gray-200
+              shadow-sm hover:shadow-xl transition duration-300
+              hover:-translate-y-1"
             >
-              GitHub Code
-            </a>
-          </div>
-        ))}
+
+              {/* Project image */}
+              <img
+                src={project.image}
+                alt={project.name}
+                className="w-full h-52 object-cover"
+              />
+
+              {/* Project content */}
+              <div className="p-6">
+
+                <h3 className="text-xl font-bold text-gray-900 mb-3">
+                  {project.name}
+                </h3>
+
+                <p className="text-gray-600 text-sm leading-6 mb-5">
+                  {project.description}
+                </p>
+
+                {/* Technologies */}
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {project.technologies.map((tech, techIndex) => (
+                    <span
+                      key={techIndex}
+                      className="px-3 py-1 text-xs font-medium
+                      bg-blue-50 text-blue-700 rounded-full"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                {/* GitHub button */}
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center px-4 py-2
+                  bg-gray-900 text-white rounded-lg
+                  text-sm font-semibold
+                  hover:bg-blue-600 transition"
+                >
+                  View Code →
+                </a>
+
+              </div>
+            </div>
+          ))}
+
+        </div>
       </div>
     </section>
   );
